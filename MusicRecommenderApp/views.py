@@ -20,7 +20,7 @@ from MusicRecommenderApp.tasks import *
 # get user info
 '''
 class Token :
-    def __init__(self,client_id='8bb89c78e01147559a8e3abdcdf84f4e',client_secret='fdae390db3e14974bfd77b31b55d67c7',redirect_uri='http://127.0.0.1:8000/'):
+    def __init__(self,client_id='',client_secret='',redirect_uri='http://127.0.0.1:8000/'):
         self.client_id = client_id
         self.client_secret = client_secret
         self.redirect_uri = redirect_uri

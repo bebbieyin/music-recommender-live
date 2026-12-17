@@ -1,3 +1,4 @@
+import os
 import spotipy 
 import spotipy.util as util
 from spotipy.oauth2 import SpotifyClientCredentials
@@ -17,15 +18,15 @@ from MusicRecommenderApp.models import UsersTracks
 
 
 def ccm_token():
-    client_id='8bb89c78e01147559a8e3abdcdf84f4e'
-    client_secret='fdae390db3e14974bfd77b31b55d67c7'
+    client_id=os.environ['SPOTIFY_CLIENT_ID']
+    client_secret=os.environ['SPOTIFY_CLIENT_SECRET']
     client_credentials_manager = SpotifyClientCredentials(client_id=client_id,client_secret=client_secret)
     sp = spotipy.Spotify(client_credentials_manager=client_credentials_manager)
     return(sp)
 
 sp=ccm_token()
-SPOTIFY_CLIENT_ID = '8bb89c78e01147559a8e3abdcdf84f4e'
-SPOTIFY_CLIENT_SECRET = 'fdae390db3e14974bfd77b31b55d67c7'
+SPOTIFY_CLIENT_ID = os.environ['SPOTIFY_CLIENT_ID']
+SPOTIFY_CLIENT_SECRET = os.environ['SPOTIFY_CLIENT_SECRET']
 SPOTIFY_REDIRECT_URI = 'http://127.0.0.1:8000/'
 SCOPE = 'user-library-read user-top-read playlist-modify-public playlist-read-private user-follow-read user-read-recently-played'
 

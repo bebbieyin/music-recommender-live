@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '+bazg+25e!-iiamvr)@r^-&v5y!c72j_+f3_2++l$@7158v%(%'
+SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
@@ -166,8 +166,8 @@ SOCIAL_AUTH_DISCONNECT_PIPELINE = (
 
 SOCIAL_AUTH_URL_NAMESPACE = 'social'
 
-SOCIAL_AUTH_SPOTIFY_KEY = '8bb89c78e01147559a8e3abdcdf84f4e' 
-SOCIAL_AUTH_SPOTIFY_SECRET = 'fdae390db3e14974bfd77b31b55d67c7'
+SOCIAL_AUTH_SPOTIFY_KEY = os.environ['SPOTIFY_CLIENT_ID'] 
+SOCIAL_AUTH_SPOTIFY_SECRET = os.environ['SPOTIFY_CLIENT_SECRET']
 SOCIAL_AUTH_SPOTIFY_SCOPE = ['user-read-email', 'user-library-read','user-library-read','user-top-read',' playlist-modify-public',
                             'playlist-read-private','user-follow-read','user-read-recently-played']
 
